@@ -1,0 +1,48 @@
+Build brief for Quorble Cup — make.fun "Make the best soccer game"
+(bounty best-soccer-game-20261207-1600, opened 2026-12-07T16:00:00Z).
+
+GOAL
+Build a complete, original 5-a-side soccer game in plain Canvas 2D that
+runs offline from static files, is played with keyboard + mouse, and shows
+in its screenshots a pitch, two goals, two teams, a ball, a scoreboard and
+a clock, with a match that can end.
+
+GAME — "Quorble Cup" (invented name; nothing borrowed)
+- Ember Quorbs (home, crimson, attack right) vs Azure Quorbs (away, blue).
+  Invented player names: Varn, Zib, Norv, Pell, Quix vs Yul, Tesk, Bril,
+  Odo, Fenn.
+- 2-minute match, clock counts down on the scoreboard; at 0:00 a full-time
+  screen shows the final score, the winner and the scorers; R restarts.
+- Controls: WASD/arrows move, Shift sprint (stamina drains and refills),
+  click kicks toward the mouse (pass if a teammate is on the aim line, else
+  a shot), Space shoots, X passes to the most advanced open mate, Tab or
+  clicking a teammate switches control, P pauses, M mutes.
+- Ball physics: exponential friction, wall bounces, goal-post circles,
+  goal mouths as gaps in the end walls; hard shots rise with a shrinking
+  shadow. AI: nearest chaser with stickiness, support players hold shifted
+  formation spots, keepers track the ball and dive at shots on target.
+- Feel: goal banner with the scorer's name, crowd dots jump and cheer,
+  WebAudio whistle / kick thump / goal fanfare, all synthesized in code.
+- Deterministic screenshot presets ?shot=start|play|goal|end (seeded).
+
+FILES (one clear job each)
+- game/src/config.js — all numbers, teams, squads, formations
+- game/src/random.js — seeded RNG (mulberry32)
+- game/src/ball.js — ball physics, kicks, posts, goal detection
+- game/src/players.js — squads, formations, AI, keeper dives, stamina
+- game/src/input.js — keyboard + mouse
+- game/src/sound.js — WebAudio synth sounds
+- game/src/render.js — pitch, goals, crowd, players, ball, HUD, screens
+- game/src/shots.js — ?shot= presets
+- game/src/main.js — game loop, phase machine, clock, goals, switching
+- main.ts — entry program (Node 22, stdlib only), serve.ts — static server
+
+RULES
+- Original only: invented title, invented team/player names, all art drawn
+  in code, all code written in this session. No existing game's names, art
+  or music. Free entry only — no money, no bets, no bounties issued.
+- Offline: zero network requests; every file under game/ or a data: URI.
+- Screenshots: 4 JPEGs, 1280x480, each <=256 KiB, first by name is the
+  cover (kickoff, full pitch visible).
+- Verify: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`, then the
+  kit's `node cli/makefun.mjs check` before handing over for submission.
